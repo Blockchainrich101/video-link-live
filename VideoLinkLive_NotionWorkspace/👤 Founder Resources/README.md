@@ -18,6 +18,7 @@ This hub contains all personal branding, investor outreach, and pitch materials 
 - **Master Spec Document** - Unified system specification combining vision, architecture, and business model
 
 ### Technical Documentation
+- **Complete API Reference** - Full API documentation for all services (Gateway, BrightRoot, Context, Content)
 - **Architecture Diagrams & UML** - 8 complete system diagrams in text format for diagramming tools
 - **Developer Onboarding Manual** - Complete engineering guide for setup, development, and contribution
 
