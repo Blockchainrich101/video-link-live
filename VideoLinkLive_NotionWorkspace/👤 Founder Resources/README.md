@@ -12,7 +12,8 @@ This hub contains all personal branding, investor outreach, and pitch materials 
 - **Investor Outreach - LinkedIn & Email** - Short, high-impact messages for DMs and InMail
 - **Investor Pitch Emails - 4 Versions** - Multiple styles from direct to formal VC language
 
-### Brand & Messaging
+### Brand & Messaging (3 files)
+- **Slogan Library** - 50 professional slogans organized by theme with usage guidelines
 - **Brand Identity Outline** - Complete brand framework (personality, voice, visual identity, emotional positioning)
 - **Messaging Pillars** - 7 core themes that define brand communication and positioning
 
