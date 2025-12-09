@@ -80,8 +80,9 @@ See: [[📄 User Flow Diagrams]] - Complete user journey maps
 
 ### 🎯 Marketing & Additional Assets
 
-#### Homepage Wireframe
-See: [[📄 Homepage Wireframe]] - Marketing website homepage
+#### Homepage Wireframe & Copy
+See: [[📄 Homepage Wireframe]] - Marketing website structure  
+See: [[📄 Homepage Copy]] - Professional brand-ready copy
 
 **11 Major Sections:**
 1. Hero (headline, CTAs, visual)
