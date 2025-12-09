@@ -22,6 +22,7 @@ This is a **complete professional startup workspace** for VideoLink Live + Brigh
 │   └── 📄 End-to-End Integration Guide
 ├── ⚙️ Engineering Hub
 │   ├── 📄 CI-CD Setup Guide
+│   ├── 📄 Context-Profile Service Architecture
 │   └── (Service documentation pages)
 ├── 🎨 Design & UX
 │   ├── 📄 Component Library
