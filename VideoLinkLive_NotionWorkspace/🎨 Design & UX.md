@@ -80,14 +80,32 @@ See: [[📄 User Flow Diagrams]] - Complete user journey maps
 
 ### 🎯 Additional Assets
 
-#### App Wireframes
-See: Product Overview → [[📄 App Wireframes]] - VideoLink Live app screens
-- Wayfinder
-- Adaptive Home
-- Creator Dashboard
-- Live Room (viewer & creator)
-- Profile
-- Inbox
+#### VideoLink Live App Wireframes
+See: [[📄 VideoLink Live App Wireframes]] - Complete platform wireframes
+
+**11 Major Screens:**
+1. Wayfinder (AI Intent Input)
+2. Adaptive Home Screen (ExperiencePlan Render)
+3. Creator Dashboard
+4. Live Room - Viewer Mode
+5. Live Room - Creator Mode
+6. Profile Screen
+7. Inbox / Notifications
+8. Navigation System (Bottom Bar)
+9. Wayfinder Results Screen
+10. Room Setup / Go Live Screen
+11. Search Results Screen
+
+**Also includes:**
+- Design notes for each screen
+- Interaction specifications
+- Real-time features
+- BrightRoot integration points
+- Component references
+- Responsive behavior
+
+**Alternative:**
+See: Product Overview → [[📄 App Wireframes]] - Simpler ASCII wireframes (6 screens)
 
 #### Brand Identity
 *To be added:*
