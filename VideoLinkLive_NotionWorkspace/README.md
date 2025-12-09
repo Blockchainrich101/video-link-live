@@ -18,11 +18,26 @@ This is a **complete professional startup workspace** for VideoLink Live + Brigh
 │   ├── 📄 Admin Dashboard
 │   └── 📄 AI Reliability Requirements
 ├── ⚙️ Engineering Hub
-│   └── (Service documentation pages to be added)
+│   └── (Service documentation pages)
 ├── 🎨 Design & UX
+│   ├── 📄 Component Library
+│   ├── 📄 High-Fidelity UI Specs
+│   ├── 📄 Wireframes (Homepage, Dashboard, App)
+│   └── 📄 Homepage Copy
 ├── 📅 Roadmap & Development
 ├── 📁 Company Docs
-└── 💸 Fundraising
+│   └── 📄 Development RFP
+├── 💸 Fundraising
+└── 👤 Founder Resources
+    ├── 📄 LinkedIn Profile - Complete System
+    ├── 📄 LinkedIn About Sections - 3 Versions
+    ├── 📄 Investor Outreach - LinkedIn & Email
+    ├── 📄 Investor Pitch Emails - 4 Versions
+    ├── 📄 Investor Deck - Visual Design System
+    ├── 📄 Investor Deck - Full Content & Speaker Notes
+    ├── 📄 Master Spec Document
+    ├── 📄 Monetization Models
+    └── 📄 PDF & Notion Formatting Instructions
 ```
 
 ---
