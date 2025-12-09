@@ -126,6 +126,7 @@ This is a **complete professional startup workspace** for VideoLink Live + Brigh
 - Security guidelines
 - Development workflows
 - **Subpages:**
+  - **GitHub Repository README** - Production-ready README.md for the GitHub repository with quick start guide
   - **Development Setup Guide** - Complete setup instructions for NestJS + React + PostgreSQL with Docker Compose
   - **CI/CD Setup Guide** - GitHub Actions workflow for automated testing (NestJS + React Jest tests)
   - **Context-Profile Service Architecture** - User context aggregation, profile classification, personalization engine
