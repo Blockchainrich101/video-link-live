@@ -106,6 +106,8 @@ This is a **complete professional startup workspace** for VideoLink Live + Brigh
   - Complete ExperiencePlan JSON schema
   - Admin dashboard design
   - AI reliability requirements (failure modes, retry logic, fallbacks)
+  - **LLM Client Architecture** - Dependency injection pattern, interface design, OpenAI implementation, testing with fake clients
+  - **BrightRoot Testing Strategy** - Complete Jest unit tests, prompt validation, JSON parsing tests, error handling
 
 ### 4. Engineering Hub
 - System architecture diagram
@@ -115,6 +117,8 @@ This is a **complete professional startup workspace** for VideoLink Live + Brigh
 - Deployment architecture
 - Security guidelines
 - Development workflows
+- **Subpages:**
+  - **CI/CD Setup Guide** - GitHub Actions workflow for automated testing (NestJS + React Jest tests)
 
 ### 5. Design & UX
 - Design philosophy
