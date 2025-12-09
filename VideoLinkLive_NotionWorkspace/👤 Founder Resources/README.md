@@ -16,6 +16,7 @@ This hub contains all personal branding, investor outreach, and pitch materials 
 - **Investor Deck - Visual Design System** - Complete design specifications (colors, typography, slide layouts)
 - **Investor Deck - Full Content & Speaker Notes** - 14 slides with complete content and presentation notes
 - **Master Spec Document** - Unified system specification combining vision, architecture, and business model
+- **Architecture Diagrams & UML** - Complete technical architecture in text format for diagramming tools
 
 ### Business Strategy
 - **Monetization Models** - Complete revenue strategy and roadmap (consumer, creator, B2B, 1/3/5-year plans)
