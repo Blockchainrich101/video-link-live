@@ -25,6 +25,10 @@ GDPR compliant
 
 ## Business Documents
 
+### Development RFP
+See: [[📄 Development RFP]]  
+Complete Request for Proposal for engineering teams
+
 ### Pitch Deck
 See: [[📊 Investor Pitch Deck]]
 
