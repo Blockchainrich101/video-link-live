@@ -46,6 +46,11 @@ Use the sidebar to navigate across:
 - UI Kit
 - Wireframes
 
+### For Founders
+- Founder Resources (LinkedIn, Investor Outreach, Pitch Materials)
+- Personal Branding & Messaging
+- Monetization Strategy
+
 ### For Investors
 - Pitch Deck
 - Product Overview
