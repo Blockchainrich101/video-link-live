@@ -124,6 +124,7 @@ This is a **complete professional startup workspace** for VideoLink Live + Brigh
 - **Subpages:**
   - **CI/CD Setup Guide** - GitHub Actions workflow for automated testing (NestJS + React Jest tests)
   - **Context-Profile Service Architecture** - User context aggregation, profile classification, personalization engine
+  - **Content-Live Service Architecture** - Live rooms, video feeds, creator tools with complete NestJS implementation
 
 ### 5. Design & UX
 - Design philosophy
