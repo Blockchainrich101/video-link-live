@@ -17,8 +17,9 @@ This hub contains all personal branding, investor outreach, and pitch materials 
 - **Investor Deck - Full Content & Speaker Notes** - 14 slides with complete content and presentation notes
 - **Master Spec Document** - Unified system specification combining vision, architecture, and business model
 
-### Business Model
-- **Monetization Models** - Complete revenue strategy and roadmap
+### Business Strategy
+- **Monetization Models** - Complete revenue strategy and roadmap (consumer, creator, B2B, 1/3/5-year plans)
+- **Competitive Landscape Analysis** - Strategic breakdown of competitors and market positioning
 
 ### Implementation Guides
 - **PDF & Notion Formatting Instructions** - How to format these materials for different platforms
