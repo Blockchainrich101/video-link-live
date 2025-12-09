@@ -78,7 +78,31 @@ See: [[📄 User Flow Diagrams]] - Complete user journey maps
 - Error recovery flow
 - Decision points and conversion funnels
 
-### 🎯 Additional Assets
+### 🎯 Marketing & Additional Assets
+
+#### Homepage Wireframe
+See: [[📄 Homepage Wireframe]] - Marketing website homepage
+
+**11 Major Sections:**
+1. Hero (headline, CTAs, visual)
+2. What is VideoLink Live?
+3. How It Works (4-step flow)
+4. Benefits for Viewers (3-column cards)
+5. Benefits for Creators (stacked cards)
+6. Powered by BrightRoot (tech explanation)
+7. Live Preview / Interactive Demo
+8. Differentiation (why us?)
+9. Roadmap (timeline)
+10. Final CTA
+11. Footer
+
+**Includes:**
+- Complete responsive specs
+- Design notes for each section
+- CTA copy variations
+- Icon suggestions
+- Alternative layouts
+- Additional pages needed
 
 #### VideoLink Live App Wireframes
 See: [[📄 VideoLink Live App Wireframes]] - Complete platform wireframes
