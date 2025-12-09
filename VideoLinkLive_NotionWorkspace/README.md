@@ -109,6 +109,7 @@ This is a **complete professional startup workspace** for VideoLink Live + Brigh
   - AI reliability requirements (failure modes, retry logic, fallbacks)
   - **LLM Client Architecture** - Dependency injection pattern, interface design, OpenAI implementation, testing with fake clients
   - **BrightRoot Testing Strategy** - Complete Jest unit tests, prompt validation, JSON parsing tests, error handling
+  - **End-to-End Integration Guide** - Complete walkthrough from user input → BrightRoot → rendered UI with code examples
 
 ### 4. Engineering Hub
 - System architecture diagram
