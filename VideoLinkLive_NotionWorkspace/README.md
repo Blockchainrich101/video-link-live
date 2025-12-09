@@ -142,6 +142,16 @@ This is a **complete professional startup workspace** for VideoLink Live + Brigh
 - Metrics to track
 - Timeline
 
+### 9. Founder Resources (NEW!)
+- **LinkedIn Profile System** - Complete profile setup with 3 headline options and 3 About section versions
+- **Investor Outreach** - LinkedIn DMs, cold emails, warm intro requests, follow-up templates
+- **Investor Pitch Emails** - 4 versions (Short/Direct, Warm/Personal, Formal/VC, Deck Attached)
+- **Investor Deck Design System** - Complete visual specifications (colors, typography, 14 slide layouts)
+- **Investor Deck Content** - Full 14-slide deck with speaker notes for each slide
+- **Master Spec Document** - Unified system specification combining vision, architecture, and business
+- **Monetization Models** - Complete revenue strategy covering consumer, creator, B2B, and roadmap
+- **Formatting Instructions** - How to convert materials into PDF, Notion, and Google Docs formats
+
 ---
 
 ## 🎯 Next Steps After Import
