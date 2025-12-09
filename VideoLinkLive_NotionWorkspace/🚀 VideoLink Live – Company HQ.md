@@ -25,6 +25,7 @@ Use the sidebar to navigate across:
 - ▶ [[📅 Roadmap & Development]]
 - ▶ [[📁 Company Docs]]
 - ▶ [[💸 Fundraising]]
+- ▶ [[👤 Founder Resources]]
 
 ---
 
