@@ -19,22 +19,83 @@ Designs adapt to user preferences, device, and context.
 
 ---
 
-## Component Library
+## Complete Design Documentation
 
-See: [[📄 UI Kit]] for complete component documentation
+### 🎨 BrightRoot Admin Dashboard
+See: [[📄 BrightRoot Admin Dashboard - UI Spec]] - Complete high-fidelity specifications for Figma
 
----
+**Includes:**
+- Overall layout & structure
+- Complete color system
+- Typography specifications
+- Sidebar, top bar, and content layouts
+- All page designs (Overview, LLM Health, ExperiencePlans, Intents & Prompts, Logs & Alerts)
+- Drawer component specs
+- Responsive behavior
+- Interactions & animations
+- Accessibility requirements
 
-## Design Assets
+### 📦 Component Library
+See: [[📄 Component Library]] - Reusable design system components
 
-### Wireframes
-See: [[📄 Wireframes]] - All major screen wireframes (already created in Product Overview)
+**Includes:**
+- Buttons (Primary, Secondary, Ghost, Icon)
+- Badges & Tags (Success, Warning, Error, Info)
+- Cards (Base, Stat, Data)
+- Inputs (Text, Search, Select, Checkbox, Radio, Toggle)
+- Tables with all states
+- Charts (Line, Bar, Pie, Sparkline)
+- Overlays (Modal, Drawer, Tooltip, Popover)
+- Navigation components
+- Feedback components (Alerts, Loading, Progress, Skeleton)
+- Icon system
+- Spacing system
 
-### High-Fidelity Mockups
-See: [[📄 High-Fidelity Designs]] for detailed mockups
+### 📐 Wireframes
+See: [[📄 Dashboard Wireframes]] - Structure-level wireframes
 
-### Brand Identity
-See: [[📄 Brand Identity]] for logo, colors, typography, voice & tone
+**Includes:**
+- Overview page layout
+- LLM Health page layout
+- ExperiencePlans page layout
+- Intents & Prompts page layout
+- Logs & Alerts page layout
+- Detail drawer structure
+- Mobile responsive layout
+- Interaction patterns
+- State variations (loading, empty, error)
+
+### 🔄 User Flows
+See: [[📄 User Flow Diagrams]] - Complete user journey maps
+
+**Includes:**
+- Signup → Wayfinder → Live → Follow (complete journey)
+- Creator onboarding flow
+- Adaptive home experience
+- Search & discovery flow
+- Profile & settings flow
+- Notification → action flow
+- Error recovery flow
+- Decision points and conversion funnels
+
+### 🎯 Additional Assets
+
+#### App Wireframes
+See: Product Overview → [[📄 App Wireframes]] - VideoLink Live app screens
+- Wayfinder
+- Adaptive Home
+- Creator Dashboard
+- Live Room (viewer & creator)
+- Profile
+- Inbox
+
+#### Brand Identity
+*To be added:*
+- Logo files
+- Color palette
+- Typography system
+- Voice & tone guidelines
+- Brand messaging
 
 ---
 
