@@ -12,8 +12,11 @@ This hub contains all personal branding, investor outreach, and pitch materials 
 - **Investor Outreach - LinkedIn & Email** - Short, high-impact messages for DMs and InMail
 - **Investor Pitch Emails - 4 Versions** - Multiple styles from direct to formal VC language
 
-### Pitch Materials
+### Brand & Messaging
+- **Brand Identity Outline** - Complete brand framework (personality, voice, visual identity, emotional positioning)
 - **Messaging Pillars** - 7 core themes that define brand communication and positioning
+
+### Pitch Materials
 - **Investor Deck - Visual Design System** - Complete design specifications (colors, typography, slide layouts)
 - **Investor Deck - Full Content & Speaker Notes** - 14 slides with complete content and presentation notes
 - **Master Spec Document** - Unified system specification combining vision, architecture, and business model
