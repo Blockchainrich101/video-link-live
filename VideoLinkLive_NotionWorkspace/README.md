@@ -16,8 +16,11 @@ This is a **complete professional startup workspace** for VideoLink Live + Brigh
 │   ├── 📄 LLM Prompts & Templates
 │   ├── 📄 ExperiencePlan Schema
 │   ├── 📄 Admin Dashboard
-│   └── 📄 AI Reliability Requirements
+│   ├── 📄 AI Reliability Requirements
+│   ├── 📄 LLM Client Architecture
+│   └── 📄 BrightRoot Testing Strategy
 ├── ⚙️ Engineering Hub
+│   ├── 📄 CI-CD Setup Guide
 │   └── (Service documentation pages)
 ├── 🎨 Design & UX
 │   ├── 📄 Component Library
