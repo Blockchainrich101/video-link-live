@@ -173,137 +173,155 @@ export const RoomDetailPage = () => {
       >
         {/* Main video/info column */}
         <div style={{ flex: 1, minWidth: 0, padding: '0 24px' }}>
-          {/* Header Section */}
-          <div style={{ marginBottom: 20 }}>
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                padding: '4px 10px',
-                borderRadius: 999,
-                background: room.is_live
-                  ? 'rgba(248, 113, 113, 0.15)'
-                  : 'rgba(148,163,184,0.15)',
-                color: room.is_live ? '#F87171' : '#9CA3AF',
-                fontSize: 11,
-                fontWeight: 600,
-                textTransform: 'uppercase',
-                letterSpacing: '0.06em',
-                marginBottom: 12,
-              }}
-            >
-              {room.is_live && (
-                <span
-                  style={{
-                    width: 8,
-                    height: 8,
-                    borderRadius: '999px',
-                    background: '#F87171',
-                    boxShadow: '0 0 8px rgba(248,113,113,0.8)',
-                  }}
-                />
-              )}
-              {room.is_live ? 'Live now' : 'Recently Live'}
-            </div>
-
-            <h1 style={{ fontSize: 32, fontWeight: 700, marginBottom: 8, color: '#F9FAFB' }}>
-              {room.title}
-            </h1>
-
-            <p style={{ color: '#9CA3AF', margin: '8px 0', fontSize: 15 }}>
-              Hosted by{' '}
-              <strong style={{ color: '#E5E7EB', fontWeight: 600 }}>{room.host_name}</strong>
-            </p>
-
-            {room.description && (
-              <p
+          {/* Header Section with Creator Panel */}
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'flex-start',
+              gap: 16,
+              marginBottom: 20,
+            }}
+          >
+            <div style={{ flex: 1 }}>
+              <div
                 style={{
-                  maxWidth: 640,
-                  color: '#CBD5E1',
-                  fontSize: 15,
-                  lineHeight: 1.6,
-                  marginTop: 12,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  padding: '4px 10px',
+                  borderRadius: 999,
+                  background: isLive ? 'rgba(248, 113, 113, 0.15)' : 'rgba(148,163,184,0.15)',
+                  color: isLive ? '#F87171' : '#9CA3AF',
+                  fontSize: 11,
+                  fontWeight: 600,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.06em',
+                  marginBottom: 12,
                 }}
               >
-                {room.description}
-              </p>
-            )}
+                {isLive && (
+                  <span
+                    style={{
+                      width: 8,
+                      height: 8,
+                      borderRadius: '999px',
+                      background: '#F87171',
+                      boxShadow: '0 0 8px rgba(248,113,113,0.8)',
+                    }}
+                  />
+                )}
+                {isLive ? 'Live now' : 'Recently Live'}
+              </div>
 
-            <div
-              style={{
-                marginTop: 12,
-                color: '#9CA3AF',
-                fontSize: 14,
-                display: 'flex',
-                gap: 12,
-              }}
-            >
-              {room.city && <span>📍 {room.city}</span>}
-              <span>👥 {room.viewers_count.toLocaleString()} watching</span>
+              <h1 style={{ fontSize: 32, fontWeight: 700, marginBottom: 8, color: '#F9FAFB' }}>
+                {room.title}
+              </h1>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '8px 0' }}>
+                <p style={{ color: '#9CA3AF', fontSize: 15, margin: 0 }}>
+                  Hosted by{' '}
+                  <strong style={{ color: '#E5E7EB', fontWeight: 600 }}>{room.host_name}</strong>
+                </p>
+                <button
+                  type="button"
+                  onClick={handleFollow}
+                  disabled={isFollowing}
+                  style={{
+                    padding: '4px 12px',
+                    borderRadius: 999,
+                    border: '1px solid #4B5563',
+                    background: isFollowing ? '#374151' : '#1F2937',
+                    color: '#E5E7EB',
+                    fontSize: 12,
+                    fontWeight: 500,
+                    cursor: isFollowing ? 'default' : 'pointer',
+                  }}
+                >
+                  {isFollowing ? '✓ Following' : '+ Follow'}
+                </button>
+              </div>
+
+              {room.description && (
+                <p
+                  style={{
+                    maxWidth: 640,
+                    color: '#CBD5E1',
+                    fontSize: 15,
+                    lineHeight: 1.6,
+                    marginTop: 12,
+                  }}
+                >
+                  {room.description}
+                </p>
+              )}
+
+              <div
+                style={{
+                  marginTop: 12,
+                  color: '#9CA3AF',
+                  fontSize: 14,
+                  display: 'flex',
+                  gap: 12,
+                }}
+              >
+                {room.city && <span>📍 {room.city}</span>}
+                <span>👥 {viewersCount.toLocaleString()} watching</span>
+              </div>
             </div>
+
+            {/* Creator Panel (only in creator mode) */}
+            {mode === 'creator' && (
+              <div style={{ minWidth: 240 }}>
+                <CreatorPanel
+                  isLive={isLive}
+                  onStart={handleStartLive}
+                  onStop={handleStopLive}
+                  onGenerateSummary={handleGenerateSummary}
+                  summaryStatus={summaryStatus}
+                />
+              </div>
+            )}
           </div>
 
           {/* Live Video Player */}
           <div style={{ marginTop: 20 }}>
             <LiveVideoSim
-              isLive={room.is_live}
-              viewersCount={room.viewers_count}
+              isLive={isLive}
+              viewersCount={viewersCount}
               roomTitle={room.title}
-              mode="viewer"
+              mode={mode === 'creator' ? 'host' : 'viewer'}
             />
           </div>
 
-          {/* Action Buttons */}
-          <div style={{ marginTop: 20, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-            <button
+          {/* AI Summary (when generated) */}
+          {summary && (
+            <div
               style={{
-                padding: '12px 20px',
+                marginTop: 16,
                 borderRadius: 8,
-                background: room.is_live ? '#22C55E' : '#6B7280',
-                color: room.is_live ? '#022C22' : '#E5E7EB',
+                border: '1px solid #1F2937',
+                padding: 16,
+                background: '#0F172A',
                 fontSize: 14,
-                fontWeight: 600,
-                border: 'none',
-                cursor: room.is_live ? 'pointer' : 'not-allowed',
-              }}
-              disabled={!room.is_live}
-            >
-              {room.is_live ? '🎙️ Join Stream' : '⏸️ Stream Offline'}
-            </button>
-
-            <button
-              style={{
-                padding: '12px 20px',
-                borderRadius: 8,
-                background: '#1F2937',
                 color: '#E5E7EB',
-                fontSize: 14,
-                fontWeight: 600,
-                border: '1px solid #374151',
-                cursor: 'pointer',
+                lineHeight: 1.6,
               }}
-              onClick={() => alert('Follow feature coming soon!')}
             >
-              ➕ Follow Host
-            </button>
-
-            <button
-              style={{
-                padding: '12px 20px',
-                borderRadius: 8,
-                background: '#1F2937',
-                color: '#E5E7EB',
-                fontSize: 14,
-                fontWeight: 600,
-                border: '1px solid #374151',
-                cursor: 'pointer',
-              }}
-              onClick={() => alert('Share feature coming soon!')}
-            >
-              🔗 Share
-            </button>
-          </div>
+              <div
+                style={{
+                  fontSize: 12,
+                  color: '#9CA3AF',
+                  textTransform: 'uppercase',
+                  marginBottom: 8,
+                  fontWeight: 600,
+                }}
+              >
+                🤖 AI Room Summary
+              </div>
+              {summary}
+            </div>
+          )}
         </div>
 
         {/* Chat Sidebar */}
