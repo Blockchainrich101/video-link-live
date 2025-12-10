@@ -37,6 +37,19 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+# Health check endpoint (for Kubernetes liveness/readiness probes)
+@api_router.get("/health", tags=["health"])
+async def health_check():
+    """
+    Simple health endpoint for Kubernetes liveness/readiness checks.
+    Returns HTTP 200 with a minimal JSON body.
+    """
+    return {
+        "status": "ok",
+        "service": "videolink-backend",
+        "version": "0.1.0"
+    }
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
