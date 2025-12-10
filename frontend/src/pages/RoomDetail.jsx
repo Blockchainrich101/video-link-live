@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useParams, Link } from 'react-router-dom';
 import { Layout } from '../components/Layout';
+import { ChatSidebar } from '../components/ChatSidebar';
 import { API_BASE } from '../config';
 
 export const RoomDetailPage = () => {
@@ -25,8 +26,41 @@ export const RoomDetailPage = () => {
       }
     };
 
-    fetchRoom();
+    if (id) {
+      fetchRoom();
+    }
   }, [id]);
+
+  if (status === 'loading') {
+    return (
+      <Layout>
+        <div style={{ color: '#9CA3AF', fontSize: 14 }}>🔄 Loading room...</div>
+      </Layout>
+    );
+  }
+
+  if (status === 'error' || !room) {
+    return (
+      <Layout>
+        <div
+          style={{
+            color: '#F87171',
+            padding: 16,
+            background: '#7F1D1D',
+            borderRadius: 8,
+            fontSize: 14,
+          }}
+        >
+          ❌ {error || 'Room not found'}
+          <div style={{ marginTop: 12 }}>
+            <Link to="/" style={{ color: '#60A5FA', textDecoration: 'underline' }}>
+              ← Back to Home
+            </Link>
+          </div>
+        </div>
+      </Layout>
+    );
+  }
 
   return (
     <Layout>
@@ -55,10 +89,18 @@ export const RoomDetailPage = () => {
         </div>
       )}
 
-      {room && (
-        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+      <div
+        style={{
+          display: 'flex',
+          gap: 0,
+          alignItems: 'stretch',
+          minHeight: 'calc(100vh - 80px)',
+        }}
+      >
+        {/* Main video/info column */}
+        <div style={{ flex: 1, minWidth: 0, padding: '0 24px' }}>
           {/* Header Section */}
-          <div style={{ marginBottom: 24 }}>
+          <div style={{ marginBottom: 20 }}>
             <div
               style={{
                 display: 'inline-flex',
@@ -131,8 +173,8 @@ export const RoomDetailPage = () => {
           {/* Video Player Section */}
           <div
             style={{
-              marginTop: 24,
-              height: 480,
+              marginTop: 20,
+              height: 400,
               borderRadius: 12,
               background:
                 'linear-gradient(145deg, rgba(15,118,110,0.25), rgba(59,130,246,0.25))',
@@ -145,20 +187,14 @@ export const RoomDetailPage = () => {
               gap: 12,
             }}
           >
+            <div style={{ fontSize: 48, marginBottom: 8 }}>🎥</div>
             <div
               style={{
-                fontSize: 48,
-                marginBottom: 8,
-              }}
-            >
-              🎥
-            </div>
-            <div
-              style={{
-                fontSize: 14,
+                fontSize: 13,
                 textTransform: 'uppercase',
                 letterSpacing: '0.08em',
                 color: '#9CA3AF',
+                fontWeight: 500,
               }}
             >
               Live Video Player
@@ -170,16 +206,10 @@ export const RoomDetailPage = () => {
           </div>
 
           {/* Action Buttons */}
-          <div
-            style={{
-              marginTop: 24,
-              display: 'flex',
-              gap: 12,
-            }}
-          >
+          <div style={{ marginTop: 20, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <button
               style={{
-                padding: '12px 24px',
+                padding: '12px 20px',
                 borderRadius: 8,
                 background: room.is_live ? '#22C55E' : '#6B7280',
                 color: room.is_live ? '#022C22' : '#E5E7EB',
@@ -195,7 +225,7 @@ export const RoomDetailPage = () => {
 
             <button
               style={{
-                padding: '12px 24px',
+                padding: '12px 20px',
                 borderRadius: 8,
                 background: '#1F2937',
                 color: '#E5E7EB',
@@ -211,7 +241,7 @@ export const RoomDetailPage = () => {
 
             <button
               style={{
-                padding: '12px 24px',
+                padding: '12px 20px',
                 borderRadius: 8,
                 background: '#1F2937',
                 color: '#E5E7EB',
@@ -225,37 +255,11 @@ export const RoomDetailPage = () => {
               🔗 Share
             </button>
           </div>
-
-          {/* Chat Placeholder */}
-          <div
-            style={{
-              marginTop: 32,
-              border: '1px solid #1F2937',
-              borderRadius: 8,
-              padding: 20,
-              background: '#0F172A',
-            }}
-          >
-            <h3 style={{ fontSize: 18, fontWeight: 600, marginBottom: 12, color: '#E5E7EB' }}>
-              💬 Live Chat
-            </h3>
-            <div
-              style={{
-                height: 200,
-                background: '#020617',
-                borderRadius: 8,
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                color: '#6B7280',
-                fontSize: 14,
-              }}
-            >
-              Chat interface will be implemented here
-            </div>
-          </div>
         </div>
-      )}
+
+        {/* Chat Sidebar */}
+        <ChatSidebar roomId={room.id} hostName={room.host_name} />
+      </div>
     </Layout>
   );
 };
