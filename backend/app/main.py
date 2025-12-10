@@ -5,7 +5,7 @@ import logging
 from pathlib import Path
 from dotenv import load_dotenv
 
-from .routers import experience, admin
+from .routers import experience, admin, rooms
 
 ROOT_DIR = Path(__file__).parent.parent
 load_dotenv(ROOT_DIR / '.env')
@@ -41,6 +41,7 @@ async def root():
 # Include routers
 app.include_router(experience.router, prefix="/api")
 app.include_router(admin.router, prefix="/api")
+app.include_router(rooms.router, prefix="/api")
 
 # Configure logging
 logging.basicConfig(
