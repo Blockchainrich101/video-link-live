@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useParams, Link } from 'react-router-dom';
 import { Layout } from '../components/Layout';
 import { ChatSidebar } from '../components/ChatSidebar';
+import { LiveVideoSim } from '../components/LiveVideoSim';
 import { API_BASE } from '../config';
 
 export const RoomDetailPage = () => {
@@ -170,39 +171,14 @@ export const RoomDetailPage = () => {
             </div>
           </div>
 
-          {/* Video Player Section */}
-          <div
-            style={{
-              marginTop: 20,
-              height: 400,
-              borderRadius: 12,
-              background:
-                'linear-gradient(145deg, rgba(15,118,110,0.25), rgba(59,130,246,0.25))',
-              border: '1px solid rgba(148,163,184,0.25)',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              alignItems: 'center',
-              color: '#E5E7EB',
-              gap: 12,
-            }}
-          >
-            <div style={{ fontSize: 48, marginBottom: 8 }}>🎥</div>
-            <div
-              style={{
-                fontSize: 13,
-                textTransform: 'uppercase',
-                letterSpacing: '0.08em',
-                color: '#9CA3AF',
-                fontWeight: 500,
-              }}
-            >
-              Live Video Player
-            </div>
-            <div style={{ fontSize: 12, color: '#6B7280', maxWidth: 400, textAlign: 'center' }}>
-              Video streaming will be integrated here with WebRTC or a third-party service like
-              Agora or Twilio.
-            </div>
+          {/* Live Video Player */}
+          <div style={{ marginTop: 20 }}>
+            <LiveVideoSim
+              isLive={room.is_live}
+              viewersCount={room.viewers_count}
+              roomTitle={room.title}
+              mode="viewer"
+            />
           </div>
 
           {/* Action Buttons */}
