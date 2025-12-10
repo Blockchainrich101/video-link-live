@@ -1,16 +1,31 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, useLocation, Link } from 'react-router-dom';
 import { Layout } from '../components/Layout';
 import { ChatSidebar } from '../components/ChatSidebar';
 import { LiveVideoSim } from '../components/LiveVideoSim';
+import { CreatorPanel } from '../components/CreatorPanel';
 import { API_BASE } from '../config';
 
 export const RoomDetailPage = () => {
   const { id } = useParams();
+  const location = useLocation();
   const [room, setRoom] = useState(null);
   const [status, setStatus] = useState('loading');
   const [error, setError] = useState(null);
+
+  // Live state management
+  const [isLive, setIsLive] = useState(false);
+  const [viewersCount, setViewersCount] = useState(0);
+  const [isFollowing, setIsFollowing] = useState(false);
+
+  // AI summary state
+  const [summary, setSummary] = useState(null);
+  const [summaryStatus, setSummaryStatus] = useState('idle');
+
+  // Determine mode by URL param (?creator=1)
+  const searchParams = new URLSearchParams(location.search);
+  const mode = searchParams.get('creator') ? 'creator' : 'viewer';
 
   useEffect(() => {
     const fetchRoom = async () => {
@@ -18,7 +33,10 @@ export const RoomDetailPage = () => {
         console.log('Fetching room:', id);
         const res = await axios.get(`${API_BASE}/api/rooms/${id}`);
         console.log('Room data:', res.data);
-        setRoom(res.data);
+        const roomData = res.data;
+        setRoom(roomData);
+        setIsLive(roomData.is_live);
+        setViewersCount(roomData.viewers_count);
         setStatus('ok');
       } catch (err) {
         console.error('Failed to fetch room:', err);
