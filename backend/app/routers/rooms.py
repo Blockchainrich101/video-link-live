@@ -1,4 +1,6 @@
 from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel
+from typing import Literal, Optional
 from ..db import get_db
 from ..models import Room
 
@@ -26,3 +28,127 @@ def get_room(room_id: str):
         city=room_doc.get("city"),
         viewers_count=room_doc.get("viewers_count", 0),
     )
+
+
+class LiveActionBody(BaseModel):
+    action: Literal["start", "stop"]
+
+
+@router.post("/{room_id}/live")
+def set_live(room_id: str, body: LiveActionBody):
+    """
+    Start or stop a live stream for a room.
+    Updates is_live status and adjusts viewer count.
+    """
+    db = get_db()
+    room_doc = db.rooms.find_one({"_id": room_id})
+    
+    if not room_doc:
+        raise HTTPException(status_code=404, detail="Room not found")
+    
+    is_live = body.action == "start"
+    
+    # Adjust viewer count based on action
+    if is_live:
+        # Starting stream: bump viewers if too low
+        new_count = max(room_doc.get("viewers_count", 0), 25)
+    else:
+        # Stopping stream: reduce viewers
+        new_count = max(room_doc.get("viewers_count", 0) // 2, 0)
+    
+    # Update room in MongoDB
+    db.rooms.update_one(
+        {"_id": room_id},
+        {"$set": {"is_live": is_live, "viewers_count": new_count}}
+    )
+    
+    return {
+        "roomId": room_id,
+        "isLive": is_live,
+        "viewersCount": new_count,
+    }
+
+
+class FollowBody(BaseModel):
+    userId: Optional[str] = None
+
+
+@router.post("/{room_id}/follow")
+def follow_creator(room_id: str, body: FollowBody):
+    """
+    Follow a room's host/creator.
+    In production, this would create a follow relationship in the database.
+    """
+    db = get_db()
+    room_doc = db.rooms.find_one({"_id": room_id})
+    
+    if not room_doc:
+        raise HTTPException(status_code=404, detail="Room not found")
+    
+    # In a real system, you'd track user → creator follows in DB
+    # For now, just acknowledge
+    return {
+        "roomId": room_id,
+        "followed": True,
+        "message": f"User {body.userId or 'anonymous'} is now following host {room_doc.get('host_name', 'Unknown')}.",
+    }
+
+
+@router.get("/{room_id}/stats")
+def room_stats(room_id: str):
+    """
+    Get real-time statistics for a room.
+    Returns current live status and viewer count.
+    """
+    db = get_db()
+    room_doc = db.rooms.find_one({"_id": room_id})
+    
+    if not room_doc:
+        raise HTTPException(status_code=404, detail="Room not found")
+    
+    return {
+        "roomId": room_id,
+        "isLive": room_doc.get("is_live", False),
+        "viewersCount": room_doc.get("viewers_count", 0),
+    }
+
+
+@router.get("/{room_id}/summary")
+def room_summary(room_id: str):
+    """
+    Generate an AI-powered summary of the room.
+    Currently uses a simple template, but can be upgraded to use OpenAI.
+    """
+    db = get_db()
+    room_doc = db.rooms.find_one({"_id": room_id})
+    
+    if not room_doc:
+        raise HTTPException(status_code=404, detail="Room not found")
+    
+    # Simple stubbed "LLM-style" summary
+    # Can be replaced with real OpenAI call
+    title = room_doc.get("title", "Untitled")
+    host_name = room_doc.get("host_name", "Unknown")
+    description = room_doc.get("description", "")
+    city = room_doc.get("city", "")
+    viewers = room_doc.get("viewers_count", 0)
+    
+    base = f'"{title}" hosted by {host_name}'
+    extra = ""
+    if description:
+        extra = f" It focuses on: {description}"
+    if city:
+        extra += f" and is popular with viewers in {city}."
+    else:
+        extra += " and is popular with viewers."
+    
+    summary_text = (
+        f"This room is about {base}.{extra} "
+        f"It currently has around {viewers} people watching live."
+    )
+    
+    return {
+        "roomId": room_id,
+        "summary": summary_text,
+        "source": "stub_llm",  # later: "openai" or similar
+    }
