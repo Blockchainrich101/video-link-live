@@ -50,6 +50,61 @@ export const RoomDetailPage = () => {
     }
   }, [id]);
 
+  // Handler functions
+  const handleFollow = async () => {
+    try {
+      await axios.post(`${API_BASE}/api/rooms/${room.id}/follow`, {
+        userId: 'user_viewer',
+      });
+      setIsFollowing(true);
+      console.log('Followed host');
+    } catch (err) {
+      console.error('Failed to follow:', err);
+    }
+  };
+
+  const handleStartLive = async () => {
+    try {
+      console.log('Starting stream...');
+      const res = await axios.post(`${API_BASE}/api/rooms/${room.id}/live`, {
+        action: 'start',
+      });
+      setIsLive(res.data.isLive);
+      setViewersCount(res.data.viewersCount);
+      console.log('Stream started:', res.data);
+    } catch (err) {
+      console.error('Failed to start stream:', err);
+    }
+  };
+
+  const handleStopLive = async () => {
+    try {
+      console.log('Stopping stream...');
+      const res = await axios.post(`${API_BASE}/api/rooms/${room.id}/live`, {
+        action: 'stop',
+      });
+      setIsLive(res.data.isLive);
+      setViewersCount(res.data.viewersCount);
+      console.log('Stream stopped:', res.data);
+    } catch (err) {
+      console.error('Failed to stop stream:', err);
+    }
+  };
+
+  const handleGenerateSummary = async () => {
+    setSummaryStatus('loading');
+    try {
+      console.log('Generating summary...');
+      const res = await axios.get(`${API_BASE}/api/rooms/${room.id}/summary`);
+      setSummary(res.data.summary);
+      setSummaryStatus('done');
+      console.log('Summary generated:', res.data);
+    } catch (err) {
+      console.error('Failed to generate summary:', err);
+      setSummaryStatus('error');
+    }
+  };
+
   if (status === 'loading') {
     return (
       <Layout>
