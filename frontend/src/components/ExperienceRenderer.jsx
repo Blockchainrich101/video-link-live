@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export const ExperienceRenderer = ({ plan }) => {
   if (!plan || !plan.sections) {
@@ -29,6 +30,7 @@ const SectionRenderer = ({ section }) => {
 };
 
 const HeroLiveRoomCard = ({ section, room }) => {
+  const navigate = useNavigate();
   const isLive = room.is_live ?? true;
   const viewers = room.viewers_count ?? 0;
 
@@ -175,8 +177,8 @@ const HeroLiveRoomCard = ({ section, room }) => {
           onMouseOver={(e) => (e.target.style.background = '#16A34A')}
           onMouseOut={(e) => (e.target.style.background = '#22C55E')}
           onClick={() => {
-            console.log('Join room', room.id);
-            alert(`Joining room: ${room.title}\n(Room detail page coming soon!)`);
+            console.log('Navigating to room:', room.id);
+            navigate(`/rooms/${room.id}`);
           }}
         >
           Join Live Room
