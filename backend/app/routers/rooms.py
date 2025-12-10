@@ -116,39 +116,43 @@ def room_stats(room_id: str):
 @router.get("/{room_id}/summary")
 def room_summary(room_id: str):
     """
-    Generate an AI-powered summary of the room.
-    Currently uses a simple template, but can be upgraded to use OpenAI.
+    Generate an AI-powered summary of the room using OpenAI.
     """
+    from ..services import llm_client
+    
     db = get_db()
     room_doc = db.rooms.find_one({"_id": room_id})
     
     if not room_doc:
         raise HTTPException(status_code=404, detail="Room not found")
     
-    # Simple stubbed "LLM-style" summary
-    # Can be replaced with real OpenAI call
+    # Extract room details
     title = room_doc.get("title", "Untitled")
     host_name = room_doc.get("host_name", "Unknown")
-    description = room_doc.get("description", "")
-    city = room_doc.get("city", "")
+    description = room_doc.get("description")
+    city = room_doc.get("city")
     viewers = room_doc.get("viewers_count", 0)
     
-    base = f'"{title}" hosted by {host_name}'
-    extra = ""
-    if description:
-        extra = f" It focuses on: {description}"
-    if city:
-        extra += f" and is popular with viewers in {city}."
-    else:
-        extra += " and is popular with viewers."
-    
-    summary_text = (
-        f"This room is about {base}.{extra} "
-        f"It currently has around {viewers} people watching live."
-    )
+    try:
+        # Call OpenAI to generate real summary
+        summary_text = llm_client.summarize_room(
+            title=title,
+            host_name=host_name,
+            description=description,
+            city=city,
+            viewers_count=viewers,
+        )
+    except Exception as e:
+        # Log error and return fallback
+        print(f"Failed to generate AI summary: {e}")
+        raise HTTPException(
+            status_code=500,
+            detail="Failed to generate AI summary. Please try again.",
+        ) from e
     
     return {
         "roomId": room_id,
         "summary": summary_text,
-        "source": "stub_llm",  # later: "openai" or similar
+        "source": "openai_chat",
+        "model": llm_client.DEFAULT_MODEL,
     }
